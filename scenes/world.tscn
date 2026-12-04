@@ -1,0 +1,228 @@
+[gd_scene load_steps=22 format=3]
+[ext_resource type="PackedScene" path="res://scenes/actor.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="house"]
+[ext_resource type="Texture2D" path="res://assets/art/ground.svg" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/art/river.svg" id="river"]
+[ext_resource type="Texture2D" path="res://resources/atlas/well.tres" id="well"]
+[ext_resource type="Texture2D" path="res://resources/atlas/tree.tres" id="tree"]
+[ext_resource type="Texture2D" path="res://assets/art/glow.svg" id="glow"]
+[ext_resource type="Shader" path="res://resources/river.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://resources/atlas/carpenter.tres" id="carpenter"]
+[ext_resource type="Texture2D" path="res://resources/atlas/farmer.tres" id="farmer"]
+[ext_resource type="Texture2D" path="res://resources/atlas/smith.tres" id="smith"]
+[ext_resource type="Texture2D" path="res://resources/atlas/tailor.tres" id="tailor"]
+[ext_resource type="Texture2D" path="res://resources/atlas/courier.tres" id="courier"]
+[ext_resource type="Texture2D" path="res://resources/atlas/house_carpenter.tres" id="house_carpenter"]
+[ext_resource type="Texture2D" path="res://resources/atlas/house_farmer.tres" id="house_farmer"]
+[ext_resource type="Texture2D" path="res://resources/atlas/house_smith.tres" id="house_smith"]
+[ext_resource type="Texture2D" path="res://resources/atlas/house_tailor.tres" id="house_tailor"]
+
+[ext_resource type="Animation" path="res://resources/environment_animation.tres" id="breeze"]
+
+[sub_resource type="AnimationLibrary" id="environment_library"]
+_data = {"breeze": ExtResource("breeze")}
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("shader")
+shader_parameter/strength = 1.0
+
+[sub_resource type="CircleShape2D" id="well_shape"]
+radius = 36.0
+
+[node name="World" type="Node2D"]
+
+[node name="Ground" type="Sprite2D" parent="."]
+texture = ExtResource("ground")
+centered = false
+
+[node name="River" type="Sprite2D" parent="."]
+position = Vector2(695, 274)
+material = SubResource("water")
+texture = ExtResource("river")
+centered = false
+
+[node name="Depth" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="HouseFarmer" parent="Depth" instance=ExtResource("house")]
+position = Vector2(265, 350)
+[node name="Art" parent="Depth/HouseFarmer" index="0"]
+texture = ExtResource("house_farmer")
+
+[node name="HouseSmith" parent="Depth" instance=ExtResource("house")]
+position = Vector2(622, 335)
+[node name="Art" parent="Depth/HouseSmith" index="0"]
+texture = ExtResource("house_smith")
+
+[node name="HouseCarpenter" parent="Depth" instance=ExtResource("house")]
+position = Vector2(285, 586)
+[node name="Art" parent="Depth/HouseCarpenter" index="0"]
+texture = ExtResource("house_carpenter")
+
+[node name="HouseTailor" parent="Depth" instance=ExtResource("house")]
+position = Vector2(638, 568)
+[node name="Art" parent="Depth/HouseTailor" index="0"]
+texture = ExtResource("house_tailor")
+
+[node name="Well" type="StaticBody2D" parent="Depth"]
+position = Vector2(470, 450)
+[node name="Art" type="Sprite2D" parent="Depth/Well"]
+position = Vector2(0, -46)
+texture = ExtResource("well")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Depth/Well"]
+shape = SubResource("well_shape")
+
+[node name="Tree0" type="Sprite2D" parent="Depth"]
+position = Vector2(130, 294)
+offset = Vector2(0, -72)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("tree")
+
+[node name="Tree1" type="Sprite2D" parent="Depth"]
+position = Vector2(180, 244)
+offset = Vector2(0, -72)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("tree")
+
+[node name="Tree2" type="Sprite2D" parent="Depth"]
+position = Vector2(384, 211)
+offset = Vector2(0, -72)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("tree")
+
+[node name="Tree3" type="Sprite2D" parent="Depth"]
+position = Vector2(473, 225)
+offset = Vector2(0, -72)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("tree")
+
+[node name="Tree4" type="Sprite2D" parent="Depth"]
+position = Vector2(758, 330)
+offset = Vector2(0, -72)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("tree")
+
+[node name="Tree5" type="Sprite2D" parent="Depth"]
+position = Vector2(110, 580)
+offset = Vector2(0, -72)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("tree")
+
+[node name="Tree6" type="Sprite2D" parent="Depth"]
+position = Vector2(751, 607)
+offset = Vector2(0, -72)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("tree")
+
+[node name="Tree7" type="Sprite2D" parent="Depth"]
+position = Vector2(564, 674)
+offset = Vector2(0, -72)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("tree")
+
+[node name="Tree8" type="Sprite2D" parent="Depth"]
+position = Vector2(95, 378)
+offset = Vector2(0, -72)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("tree")
+
+[node name="Tree9" type="Sprite2D" parent="Depth"]
+position = Vector2(743, 248)
+offset = Vector2(0, -72)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("tree")
+
+[node name="Tree10" type="Sprite2D" parent="Depth"]
+position = Vector2(235, 210)
+offset = Vector2(0, -72)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("tree")
+
+[node name="Tree11" type="Sprite2D" parent="Depth"]
+position = Vector2(673, 224)
+offset = Vector2(0, -72)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("tree")
+
+[node name="Carpenter" parent="Depth" instance=ExtResource("actor")]
+position = Vector2(360, 620)
+role = "carpenter"
+display_name = "Miguel · carpinteiro"
+is_player = true
+portrait = ExtResource("carpenter")
+
+[node name="Farmer" parent="Depth" instance=ExtResource("actor")]
+position = Vector2(342, 411)
+role = "farmer"
+display_name = "Bento · fazendeiro"
+is_player = false
+portrait = ExtResource("farmer")
+
+[node name="Smith" parent="Depth" instance=ExtResource("actor")]
+position = Vector2(645, 394)
+role = "smith"
+display_name = "Duarte · ferreiro"
+is_player = false
+portrait = ExtResource("smith")
+
+[node name="Tailor" parent="Depth" instance=ExtResource("actor")]
+position = Vector2(642, 636)
+role = "tailor"
+display_name = "Tomás · alfaiate"
+is_player = false
+portrait = ExtResource("tailor")
+
+[node name="Courier" parent="Depth" instance=ExtResource("actor")]
+position = Vector2(465, 602)
+role = "courier"
+display_name = "Gaspar · mensageiro"
+is_player = false
+portrait = ExtResource("courier")
+
+[node name="ForgeLight" type="PointLight2D" parent="."]
+position = Vector2(686, 284)
+color = Color(1, 0.65, 0.29, 1)
+energy = 0.65
+texture = ExtResource("glow")
+texture_scale = 1.4
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+position = Vector2(480, 410)
+amount = 22
+lifetime = 6.0
+preprocess = 6.0
+emission_shape = 2
+emission_rect_extents = Vector2(280, 150)
+direction = Vector2(-0.3, -1)
+spread = 25.0
+gravity = Vector2(0, -0.3)
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+scale_amount_min = 1.1
+scale_amount_max = 2.5
+color = Color(0.93, 0.85, 0.5, 0.45)
+
+[node name="ForgeSmoke" type="CPUParticles2D" parent="."]
+position = Vector2(677, 291)
+amount = 9
+lifetime = 2.0
+direction = Vector2(-0.3, -1)
+spread = 15.0
+gravity = Vector2(-2, -4)
+initial_velocity_min = 8.0
+initial_velocity_max = 14.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.65, 0.7, 0.59, 0.25)
+
+[editable path="Depth/HouseFarmer"]
+
+[editable path="Depth/HouseSmith"]
+
+[editable path="Depth/HouseCarpenter"]
+
+[editable path="Depth/HouseTailor"]
+
+[node name="EnvironmentAnimation" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("environment_library")}
+autoplay = "breeze"

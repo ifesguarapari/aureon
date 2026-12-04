@@ -1,0 +1,16 @@
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.3.0"
+version_scheme = "semver2"
+tag_format = "v$version"
+version_files = ["project.godot:config/version"]
+update_changelog_on_bump = true
+bump_message = "chore(release): v$new_version"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+exclude = [".tools", ".venv", ".agents", ".specify"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

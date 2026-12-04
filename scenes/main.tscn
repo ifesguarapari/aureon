@@ -1,0 +1,561 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/application/game.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="world"]
+[ext_resource type="Theme" path="res://resources/village_theme.tres" id="theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/display.ttf" id="display"]
+[ext_resource type="Texture2D" path="res://assets/art/mark.svg" id="mark"]
+
+[node name="Aureon" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.065, 0.13, 0.135, 1)
+mouse_filter = 2
+
+[node name="World" parent="." instance=ExtResource("world")]
+
+[node name="Header" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 115.0
+
+[node name="Row" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Brand" type="VBoxContainer" parent="Header/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(270, 0)
+
+[node name="Title" type="Label" parent="Header/Row/Brand"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("display")
+theme_override_font_sizes/font_size = 34
+text = "A U R E O N"
+
+[node name="Subtitle" type="Label" parent="Header/Row/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.72, 0.59, 1)
+theme_override_font_sizes/font_size = 12
+text = "BRASIL COLÔNIA  /  1550"
+
+[node name="Stats" type="Control" parent="Header/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(800, 0)
+size_flags_horizontal = 3
+
+[node name="Day" type="VBoxContainer" parent="Header/Row/Stats"]
+layout_mode = 1
+anchor_right = 0.2
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(140, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+[node name="Caption" type="Label" parent="Header/Row/Stats/Day"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.65, 0.72, 0.62, 1)
+text = "JORNADA"
+[node name="DayValue" type="Label" parent="Header/Row/Stats/Day"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.91, 0.8, 0.52, 1)
+text = "01 / 30"
+
+[node name="Resources" type="VBoxContainer" parent="Header/Row/Stats"]
+layout_mode = 1
+anchor_left = 0.2
+anchor_right = 0.4
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(140, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+[node name="Caption" type="Label" parent="Header/Row/Stats/Resources"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.65, 0.72, 0.62, 1)
+text = "RECURSOS"
+[node name="ResourcesValue" type="Label" parent="Header/Row/Stats/Resources"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.91, 0.8, 0.52, 1)
+text = "50%"
+
+[node name="Wellbeing" type="VBoxContainer" parent="Header/Row/Stats"]
+layout_mode = 1
+anchor_left = 0.4
+anchor_right = 0.6
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(140, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+[node name="Caption" type="Label" parent="Header/Row/Stats/Wellbeing"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.65, 0.72, 0.62, 1)
+text = "BEM-ESTAR"
+[node name="WellbeingValue" type="Label" parent="Header/Row/Stats/Wellbeing"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.91, 0.8, 0.52, 1)
+text = "50%"
+
+[node name="Prestige" type="VBoxContainer" parent="Header/Row/Stats"]
+layout_mode = 1
+anchor_left = 0.6
+anchor_right = 0.8
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(140, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+[node name="Caption" type="Label" parent="Header/Row/Stats/Prestige"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.65, 0.72, 0.62, 1)
+text = "PRESTÍGIO"
+[node name="PrestigeValue" type="Label" parent="Header/Row/Stats/Prestige"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.91, 0.8, 0.52, 1)
+text = "50%"
+
+[node name="Money" type="VBoxContainer" parent="Header/Row/Stats"]
+layout_mode = 1
+anchor_left = 0.8
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_minimum_size = Vector2(140, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+[node name="Caption" type="Label" parent="Header/Row/Stats/Money"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.65, 0.72, 0.62, 1)
+text = "SALDO"
+[node name="MoneyValue" type="Label" parent="Header/Row/Stats/Money"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.91, 0.8, 0.52, 1)
+text = "25 réis"
+
+[node name="Location" type="Label" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 135.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.72, 0.77, 0.64, 1)
+text = "POVOADO DO RIO   •   MATA ATLÂNTICA"
+
+[node name="Sidebar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = 135.0
+offset_right = -24.0
+offset_bottom = -170.0
+
+[node name="Layout" type="VBoxContainer" parent="Sidebar"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Sidebar/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Content" type="VBoxContainer" parent="Sidebar/Layout/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Chapter" type="Label" parent="Sidebar/Layout/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "01 / APRESENTAÇÃO DA VILA"
+
+[node name="PanelTitle" type="Label" parent="Sidebar/Layout/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Seu ofício, suas escolhas"
+autowrap_mode = 2
+
+[node name="Narrative" type="Label" parent="Sidebar/Layout/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "As necessidades e os compradores aguardam sua decisão."
+autowrap_mode = 2
+
+[node name="TradeTabs" type="TabContainer" parent="Sidebar/Layout/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Compras" type="VBoxContainer" parent="Sidebar/Layout/Scroll/Content/TradeTabs"]
+layout_mode = 2
+
+[node name="PurchaseCount" type="Label" parent="Sidebar/Layout/Scroll/Content/TradeTabs/Compras"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Desejos pendentes: 0 / 5"
+theme_override_font_sizes/font_size = 12
+
+[node name="PurchaseSelect" type="OptionButton" parent="Sidebar/Layout/Scroll/Content/TradeTabs/Compras"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 40)
+
+[node name="BuyDetails" type="Label" parent="Sidebar/Layout/Scroll/Content/TradeTabs/Compras"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Nenhum desejo por enquanto."
+
+
+[node name="Vendas" type="VBoxContainer" parent="Sidebar/Layout/Scroll/Content/TradeTabs"]
+layout_mode = 2
+
+[node name="SalesCount" type="Label" parent="Sidebar/Layout/Scroll/Content/TradeTabs/Vendas"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+text = "Compradores no poço"
+theme_override_font_sizes/font_size = 12
+
+[node name="SaleSelect" type="OptionButton" parent="Sidebar/Layout/Scroll/Content/TradeTabs/Vendas"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 40)
+
+[node name="SellDetails" type="Label" parent="Sidebar/Layout/Scroll/Content/TradeTabs/Vendas"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Nenhum comprador por enquanto."
+
+
+[node name="InteractionHint" type="Label" parent="Sidebar/Layout/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "WASD ou setas: caminhar. E: conversar."
+
+[node name="BuyButton" type="Button" parent="Sidebar/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Atender desejo"
+disabled = true
+
+
+[node name="SellButton" type="Button" parent="Sidebar/Layout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Realizar venda"
+disabled = true
+
+
+[node name="EndDayButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_right = -24.0
+offset_top = -151.0
+offset_bottom = -104.0
+text = "Encerrar dia →"
+
+[node name="DayHint" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -344.0
+offset_right = -30.0
+offset_top = -96.0
+offset_bottom = -65.0
+theme_override_font_sizes/font_size = 11
+text = "Desejos e compradores continuam esperando."
+autowrap_mode = 2
+
+[node name="Footer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -62.0
+offset_right = -25.0
+offset_bottom = -17.0
+[node name="Row" type="HBoxContainer" parent="Footer"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Footer/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "WASD / setas · mover    E · conversar    Esc · voltar"
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(600, 0)
+autowrap_mode = 0
+theme_override_font_sizes/font_size = 12
+
+[node name="Spacer" type="Control" parent="Footer/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NotebookButton" type="Button" parent="Footer/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Caderno"
+
+[node name="SettingsButton" type="Button" parent="Footer/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ajustes"
+
+[node name="MenuButton" type="Button" parent="Footer/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menu"
+
+[node name="Toast" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -120.0
+offset_right = 910.0
+offset_bottom = -75.0
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.6, 1)
+theme_override_font_sizes/font_size = 15
+mouse_filter = 2
+
+[node name="MenuShade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.07, 0.065, 0.78)
+
+[node name="MenuPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -330.0
+offset_right = 270.0
+offset_bottom = 330.0
+[node name="Content" type="VBoxContainer" parent="MenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 17
+[node name="Mark" type="TextureRect" parent="MenuPanel/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+texture = ExtResource("mark")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuEyebrow" type="Label" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UM OFÍCIO. UMA VILA. MUITAS ESCOLHAS."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="MenuTitle" type="Label" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Aureon"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("display")
+
+[node name="MenuDescription" type="Label" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Brasil Colônia, 1550. Escolha um ofício e descubra como necessidades, trabalho e notícias transformam a economia da vila."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="RoleLabel" type="Label" parent="MenuPanel/Content"]
+layout_mode = 2
+text = "Qual morador você deseja controlar?"
+theme_override_font_sizes/font_size = 13
+
+[node name="RoleSelect" type="OptionButton" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+
+[node name="NewButton" type="Button" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Começar nova jornada"
+custom_minimum_size = Vector2(0, 42)
+
+[node name="ContinueButton" type="Button" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar jornada"
+custom_minimum_size = Vector2(0, 42)
+
+[node name="MenuSettingsButton" type="Button" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Áudio e efeitos"
+custom_minimum_size = Vector2(0, 42)
+
+[node name="SaveStatus" type="Label" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Progresso local · sem conta · sem conexão"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="BestLabel" type="Label" parent="MenuPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quatro campanhas · 120 transações · versão 0.2.0"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="TradeConfirm" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Confirmar negociação"
+size = Vector2i(530, 240)
+ok_button_text = "Confirmar"
+cancel_button_text = "Voltar"
+
+[node name="NewConfirm" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Nova jornada"
+dialog_text = "O progresso atual será substituído. Seu recorde será preservado."
+ok_button_text = "Começar"
+cancel_button_text = "Voltar"
+
+[node name="SettingsDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Áudio e efeitos"
+size = Vector2i(460, 320)
+ok_button_text = "Pronto"
+[node name="Settings" type="VBoxContainer" parent="SettingsDialog"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 440.0
+offset_bottom = 260.0
+
+[node name="VolumeLabel" type="Label" parent="SettingsDialog/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volume geral"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsDialog/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.65
+custom_minimum_size = Vector2(360, 28)
+
+[node name="MuteToggle" type="CheckButton" parent="SettingsDialog/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Silenciar sons"
+
+[node name="EffectsToggle" type="CheckButton" parent="SettingsDialog/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Efeitos reduzidos"
+
+[node name="EffectsDescription" type="Label" parent="SettingsDialog/Settings"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reduz partículas, animação ambiental e luz. As informações permanecem em texto."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="NotebookDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Caderno do povoado · história e economia"
+size = Vector2i(720, 580)
+ok_button_text = "Voltar ao povoado"
+[node name="NotebookText" type="RichTextLabel" parent="NotebookDialog"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 696.0
+offset_bottom = 520.0
+bbcode_enabled = true
+scroll_active = true
+
+[node name="SaveTimer" type="Timer" parent="."]
+wait_time = 1.0
+one_shot = true
+
+[node name="AutosaveTimer" type="Timer" parent="."]
+wait_time = 8.0
+autostart = true
+
+[node name="NewsDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Gaspar · notícias da vila"
+size = Vector2i(630, 320)
+ok_button_text = "Entendi"
+
+[node name="NewsText" type="Label" parent="NewsDialog"]
+unique_name_in_owner = true
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 608.0
+offset_bottom = 252.0
+autowrap_mode = 2

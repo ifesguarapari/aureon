@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/actor.gd" id="script"]
+[ext_resource type="Texture2D" path="res://resources/atlas/shadow.tres" id="shadow"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 11.0
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.2, 2.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector2(0.75, 0.75), Vector2(0.76, 0.765), Vector2(0.75, 0.75)]}
+
+[sub_resource type="Animation" id="walk"]
+resource_name = "walk"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector2(0, -31), Vector2(0, -34), Vector2(0, -31), Vector2(0, -34), Vector2(0, -31)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Body:rotation")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.2, 0.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [-0.04, 0.04, -0.04]}
+
+[sub_resource type="Animation" id="work"]
+resource_name = "work"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:rotation")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.15, 0.25, 0.4, 0.5, 0.65, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1), "update": 0, "values": [0.0, -0.23, 0.18, -0.23, 0.18, -0.23, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {"idle": SubResource("idle"), "walk": SubResource("walk"), "work": SubResource("work")}
+
+[node name="Actor" type="CharacterBody2D"]
+y_sort_enabled = false
+motion_mode = 1
+script = ExtResource("script")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("shadow")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -31)
+scale = Vector2(0.75, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")
+
+[node name="Name" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = -67.0
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
+theme_override_colors/font_shadow_color = Color(0.07, 0.15, 0.13, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}

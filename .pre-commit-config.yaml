@@ -1,0 +1,39 @@
+minimum_pre_commit_version: '4.5.0'
+default_install_hook_types: [pre-commit, commit-msg]
+exclude: ^(\.agents/|\.specify/(scripts|templates|workflows)/)
+repos:
+  - repo: local
+    hooks:
+      - id: gdformat
+        name: GDScript format
+        entry: gdformat --check
+        language: system
+        files: \.gd$
+        require_serial: true
+      - id: gdlint
+        name: GDScript lint
+        entry: gdlint
+        language: system
+        files: \.gd$
+        require_serial: true
+      - id: ruff
+        name: Python lint
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Python format
+        entry: ruff format --check
+        language: system
+        types: [python]
+      - id: project-data
+        name: Resources, YAML, TOML, Markdown and local-only runtime
+        entry: python3 tools/validate_project.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: conventional-commit
+        name: Conventional Commit (Commitizen)
+        entry: cz check --allow-abort --commit-msg-file
+        language: system
+        stages: [commit-msg]

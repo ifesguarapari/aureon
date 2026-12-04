@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Balance" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/domain/balance.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+initial_money = 2500
+initial_indicator = 5000
+daily_resources = 500
+daily_wellbeing = -500
+daily_prestige = -500
+campaign_days = 30
+storm_day = 10
+resource_boost_days = 5
+storm_intentions = 3
+inflation_day = 15
+inflation_percent = 20
+tax_day = 20
+tax_percent = 10
+max_purchases = 5
+max_intentions = 3

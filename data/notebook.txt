@@ -1,0 +1,41 @@
+[font_size=24][color=#e5cc90]Entre o ofício e a história[/color][/font_size]
+
+[b]Um povoado de ficção, em 1550[/b]
+Quinze moradores vivem junto a um rio na Mata Atlântica. Cinco aparecem nesta demonstração. A estrada bloqueada, o temporal, a inflação e o tributo são situações didáticas; não representam acontecimentos comprovados neste povoado.
+
+[b]O que está sendo simulado?[/b]
+Oferta, escassez, necessidades, circulação de dinheiro e custo de oportunidade. Compare seu saldo com os saldos dos moradores. Recursos são uma abstração de materiais preparados no início de cada dia. Valores e réis são unidades de jogo, sem conversão para o dinheiro atual.
+
+[b]Território e poder[/b]
+A Vila do Espírito Santo foi fundada por colonizadores portugueses em 1535. O território já era habitado por povos indígenas. A colonização envolveu alianças, violência, apropriação de terras e resistências. A vila fictícia não resume essa sociedade.
+Fonte: IBGE, histórico de Vila Velha; Prefeitura de Vitória, aniversário da cidade.
+
+[b]Produção e desigualdade[/b]
+O açúcar ligava a América portuguesa ao comércio atlântico. Engenhos integravam produção, poder e exploração do trabalho. A escravização de indígenas e africanos marcou a sociedade colonial; pessoas escravizadas resistiram à violência. Nesta simulação ninguém pode ser comprado ou vendido.
+Fonte: USP / Engenho São Jorge dos Erasmos; IPAC, Museu do Recôncavo.
+
+[b]A Igreja e a colonização[/b]
+A presença religiosa também tinha dimensões políticas e culturais. A Igreja do Rosário de Vila Velha é datada de 1551 pelo IPHAN: por isso não a apresentamos como edificação já existente em 1550.
+Fonte: IPHAN, Patrimônio Material do Espírito Santo.
+
+[b]BNCC · 7º ano[/b]
+EF07HI13: lógicas mercantis e domínio europeu no Atlântico.
+EF07HI09/10: impactos, resistências e interpretações da conquista.
+EF07HI15/16: escravidão moderna e tráfico de escravizados.
+Pergunta para debate: quem define os preços e os tributos, e quem suporta seus custos? O mercado desta vila representa todas as relações coloniais?
+Fonte: MEC, BNCC, História, 7º ano.
+
+[b]Como jogar[/b]
+Escolha Fazendeiro, Ferreiro, Alfaiate ou Carpinteiro. Todos começam com 25 réis. WASD/setas: caminhar; E: conversar. O carteiro apresenta as mecânicas no dia 1 e anuncia o fechamento da estrada no dia 2.
+
+Aba Compras: desejos próprios, até cinco pendências. A compra paga o preço e aumenta somente seu bem-estar. Aba Vendas: intenções de moradores que aguardam no poço, até três por comprador. A venda recebe dinheiro e consome recursos em 1,5 vez o efeito de bem-estar da compra correspondente. Você pode adiar uma venda; o comprador continua esperando.
+
+Inflação de 20% nos preços de compra e venda desde o dia 15. Imposto de 10% por transação desde o dia 20: compra custa mais e venda rende menos. Confira sempre a cotação e o imposto antes de confirmar. Negociações concluídas não mudam depois.
+
+Encerrar dia mantém as pendências, prepara recursos e aumenta necessidades. Recursos e bem-estar em zero encerram a partida; dinheiro e prestígio em zero não são condições de derrota. Concluir o dia 30 mantendo os indicadores de sobrevivência encerra a jornada.
+
+[b]Quatro perspectivas da mesma economia[/b]
+A grande chuva do dia 10 tem consequências diferentes em cada ofício. Observe a vila e os indicadores; o carteiro conta a notícia, e você descobre os efeitos. As trocas entre os outros moradores continuam fora da sua tela.
+
+[b]Sobre os dados[/b]
+As 120 transações vêm da tabela revisada fornecida para o projeto, com 30 desejos por profissão e dez compras de cada outro morador. Repetições de produtos cotidianos são intencionais. Preços e acontecimentos são dados didáticos, não uma cotação histórica de 1550. A revisão pedagógica e histórica continua necessária.
