@@ -73,4 +73,5 @@ jobs:
         with:
           name: validation-evidence
           path: .test-results/
+          include-hidden-files: true
           if-no-files-found: ignore

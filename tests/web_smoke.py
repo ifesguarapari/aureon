@@ -190,7 +190,10 @@ with sync_playwright() as p:
     second = wait_state(page, lambda data: data["state"]["day"] == 2)
     assert second["state"]["events"] == ["intro", "isolation"]
     assert second["state"]["money"] == sold["state"]["money"]
+    # O callback do IndexedDB pode anteceder a renderização/foco do popup nativo.
+    page.wait_for_timeout(750)
     page.keyboard.press("Enter")  # notícia de isolamento
+    page.wait_for_timeout(500)
     old_wish = second["state"]["purchases"][0]
     page.mouse.click(1080, 672)
     third = wait_state(page, lambda data: data["state"]["day"] == 3)
