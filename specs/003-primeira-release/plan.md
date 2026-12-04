@@ -1,0 +1,9 @@
+# Plano 003
+
+GitFlow usa main/develop e os prefixos feature/, release/ e hotfix/, com tag v. Commitizen calcula o incremento MINOR da versão de desenvolvimento 0.2.0 para 0.3.0, gera/verifica mensagens e prepara arquivos sem criar tag antecipadamente. Feature integra em develop; release parte de develop, passa por PR para main e retorna a develop. Nenhum force push.
+
+Reutilizar Quality and Web via workflow_call, com checkout do SHA solicitado. O workflow de release valida tag anotada/versões/ancestralidade em main, reutiliza os checks, baixa a exportação, gera pacote e manifesto, implanta Pages e publica a GitHub Release. Ações fixadas por SHA oficial. Jobs de build têm leitura; implantação e publicação recebem somente as permissões respectivas.
+
+tools/release.py usa somente biblioteca padrão para verificar a tag e empacotar arquivos em ordem fixa, com hashes de conteúdo. Pages e ZIP recebem o mesmo diretório, incluindo release.json. Deploy mantém o domínio já configurado; não muda DNS. Notas em docs/releases/v0.3.0.md distinguem entrega funcional e homologações futuras.
+
+Usar GitHub CLI autenticado para operações de escrita, pois o conector retornou 403. Criar issues de continuidade para GPU e revisão pedagógica/áudio, vincular documentação e encerrar #1 após verificar CI, release e site. Testar a URL HTTPS publicada com a mesma rotina de compra/venda/IndexedDB, em perfil isolado.
