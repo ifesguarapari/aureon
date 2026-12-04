@@ -1,6 +1,6 @@
 # Aureon
 
-Jogo educacional aberto sobre escolhas econômicas no Brasil Colônia, voltado aos anos finais do Ensino Fundamental. **Versão de desenvolvimento 0.2.0**, Godot **4.7.2 Standard**, GDScript, renderizador **Compatibility**, Web sem threads.
+Jogo educacional aberto sobre escolhas econômicas no Brasil Colônia, voltado aos anos finais do Ensino Fundamental. **Versão 0.3.0**, Godot **4.7.2 Standard**, GDScript, renderizador **Compatibility**, Web sem threads.
 
 A revisão da [issue #1](https://github.com/ifesguarapari/aureon/issues/1) implementa quatro campanhas de 30 dias e as **120 transações da planilha revisada**. Escolha fazendeiro, ferreiro, alfaiate ou carpinteiro; acompanhe desejos, compradores no poço e mudanças econômicas. Fontes e comparação com o PDF/XLSX estão em [conformidade](docs/conformance-review.md).
 
@@ -56,7 +56,7 @@ Evidências são gravadas em `.test-results/`. `scripts/check.sh` gera os saves 
 
 ## Publicação
 
-A primeira release é preparada como **v0.3.0**, calculada pelo Commitizen a partir de 0.2.0. O workflow Release and deploy verifica a tag anotada, a versão e o commit em main; repete a CI; implanta o conteúdo no [GitHub Pages](https://aureon.ifes.app.br/); e publica o ZIP e SHA256SUMS na [GitHub Release](https://github.com/ifesguarapari/aureon/releases). `release.json` identifica o SHA e os hashes dos arquivos. Pages e ZIP recebem o mesmo conteúdo. Detalhes em [notas](docs/releases/v0.3.0.md) e [especificação da entrega](specs/003-primeira-release/spec.md).
+A primeira release é **v0.3.0**, calculada pelo Commitizen a partir de 0.2.0. O workflow Release and deploy verifica a tag anotada, a versão e o commit em main; repete a CI; implanta o conteúdo no [GitHub Pages](https://aureon.ifes.app.br/); e publica o ZIP e SHA256SUMS na [GitHub Release](https://github.com/ifesguarapari/aureon/releases). `release.json` identifica o SHA e os hashes dos arquivos. Pages e ZIP recebem o mesmo conteúdo. Detalhes em [notas](docs/releases/v0.3.0.md) e [especificação da entrega](specs/003-primeira-release/spec.md).
 
 O progresso de localhost pertence a outra origem e não é transferido automaticamente para o site publicado. Homologação com GPU continua na issue #2; pedagogia, acessibilidade e avaliação perceptiva do áudio na #3.
 
