@@ -9,11 +9,13 @@ repos:
         entry: gdformat --check
         language: system
         files: \.gd$
+        require_serial: true
       - id: gdlint
         name: GDScript lint
         entry: gdlint
         language: system
         files: \.gd$
+        require_serial: true
       - id: ruff
         name: Python lint
         entry: ruff check
