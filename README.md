@@ -60,6 +60,8 @@ A primeira release é **v0.3.0**, calculada pelo Commitizen a partir de 0.2.0. O
 
 O progresso de localhost pertence a outra origem e não é transferido automaticamente para o site publicado. Homologação com GPU continua na issue #2; pedagogia, acessibilidade e avaliação perceptiva do áudio na #3.
 
+Publicação e integridade conferidas: [registro da release v0.3.0](docs/releases/v0.3.0-validation.md). A issue #1 está encerrada; as pendências de homologação continuam nas issues vinculadas.
+
 ## SDD e organização
 
 [Constituição](.specify/memory/constitution.md), [especificação](specs/002-campanhas-revisadas/spec.md), [plano](specs/002-campanhas-revisadas/plan.md), [tarefas](specs/002-campanhas-revisadas/tasks.md) e [validação](docs/validation.md) são mantidos junto ao código. O Spec Kit **v1.4.7** está integrado ao Codex em `.agents/skills`; `.specify/feature.json` fixa o incremento ativo independentemente da branch GitFlow.
